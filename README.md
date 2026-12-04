@@ -133,11 +133,11 @@ System selects the main audio interface and, when needed, a second playback-only
 
 ## Install
 
-Version 1.0.22 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
+Version 1.0.28 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
 
 ```bash
-tar xzf Velvet_Mix-1.0.22-linux-amd64.tar.gz
-cd Velvet_Mix-1.0.22-linux-amd64
+tar xzf Velvet_Mix-1.0.28-linux-amd64.tar.gz
+cd Velvet_Mix-1.0.28-linux-amd64
 ./install.sh
 ```
 
