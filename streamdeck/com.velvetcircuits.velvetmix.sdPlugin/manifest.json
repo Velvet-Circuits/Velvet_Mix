@@ -1,0 +1,95 @@
+{
+  "SDKVersion": 2,
+  "Author": "Velvet Circuits",
+  "Name": "Velvet Mix",
+  "Description": "Talk On Air, every Talk together, Exclusive On Air, and macros for a Velvet Mix console.",
+  "Icon": "imgs/plugin/icon",
+  "Category": "Velvet Mix",
+  "CategoryIcon": "imgs/plugin/category",
+  "Version": "1.1.1",
+  "CodePath": "bin/plugin.js",
+  "CodePathMac": "bin/plugin.js",
+  "CodePathLin": "bin/plugin.js",
+  "Nodejs": {
+    "Version": "20"
+  },
+  "OS": [
+    { "Platform": "mac", "MinimumVersion": "12" },
+    { "Platform": "windows", "MinimumVersion": "10" },
+    { "Platform": "linux", "MinimumVersion": "1" }
+  ],
+  "Software": {
+    "MinimumVersion": "6.4"
+  },
+  "UUID": "com.velvetcircuits.velvetmix",
+  "Actions": [
+    {
+      "Icon": "imgs/actions/talk/icon",
+      "Name": "Talk On Air",
+      "States": [
+        {
+          "Image": "imgs/actions/talk/key",
+          "TitleAlignment": "middle",
+          "FontSize": "11",
+          "TitleColor": "#f4f7f4"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Toggle a Talk on air",
+      "UUID": "com.velvetcircuits.velvetmix.talk",
+      "PropertyInspectorPath": "ui/pi.html",
+      "UserTitleEnabled": false
+    },
+    {
+      "Icon": "imgs/actions/all/icon",
+      "Name": "All Talk",
+      "States": [
+        {
+          "Image": "imgs/actions/all/key",
+          "TitleAlignment": "middle",
+          "FontSize": "11",
+          "TitleColor": "#f4f7f4"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Put every Talk on air, or take them all off",
+      "UUID": "com.velvetcircuits.velvetmix.talk-all",
+      "PropertyInspectorPath": "ui/pi.html",
+      "UserTitleEnabled": false
+    },
+    {
+      "Icon": "imgs/actions/exclusive/icon",
+      "Name": "Exclusive On Air",
+      "States": [
+        {
+          "Image": "imgs/actions/exclusive/key",
+          "TitleAlignment": "middle",
+          "FontSize": "11",
+          "TitleColor": "#f4f7f4"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Toggle an Exclusive on air",
+      "UUID": "com.velvetcircuits.velvetmix.exclusive",
+      "PropertyInspectorPath": "ui/pi.html",
+      "UserTitleEnabled": false
+    },
+    {
+      "Icon": "imgs/actions/macro/icon",
+      "Name": "Macro",
+      "States": [
+        {
+          "Image": "imgs/actions/macro/key",
+          "TitleAlignment": "middle",
+          "FontSize": "11",
+          "TitleColor": "#f4f7f4"
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Run a macro, or stop it if it is running",
+      "UUID": "com.velvetcircuits.velvetmix.macro",
+      "PropertyInspectorPath": "ui/pi.html",
+      "UserTitleEnabled": false
+    }
+  ]
+}

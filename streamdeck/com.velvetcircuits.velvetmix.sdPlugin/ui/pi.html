@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velvet Mix</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101310;
+      --field: #0d100e;
+      --line: #343934;
+      --text: #e7ebe8;
+      --muted: #9aa39c;
+      --focus: #9dff85;
+      --danger: #ffb4a8;
+    }
+    html, body { margin: 0; background: var(--bg); color: var(--text); }
+    body {
+      font: 13px/1.4 "Segoe UI", "Helvetica Neue", sans-serif;
+      padding: 12px;
+    }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    label { display: block; color: var(--muted); font-size: 12px; }
+    input, select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      box-sizing: border-box;
+      height: 28px;
+      background: var(--field);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 0 8px;
+      font: inherit;
+    }
+    input::placeholder { color: var(--muted); }
+    input:focus, select:focus { outline: none; border-color: var(--focus); }
+    ::selection { background: #244c28; color: var(--text); }
+    #target-label[hidden] { display: none; }
+    #status { min-height: 2.6em; margin: 0; color: var(--muted); }
+    #status[data-kind="error"] { color: var(--danger); }
+  </style>
+</head>
+<body>
+  <form id="form" autocomplete="off">
+    <label>Mixer
+      <input id="host" name="host" spellcheck="false" value="127.0.0.1" aria-label="Mixer address">
+    </label>
+    <label>Port
+      <input id="port" name="port" inputmode="numeric" value="8765" aria-label="Mixer port">
+    </label>
+    <label>Run key
+      <input id="runKey" name="runKey" type="password" spellcheck="false" autocomplete="off" placeholder="Only if MIX_RUN_KEY is set" aria-label="Run key">
+    </label>
+    <label id="target-label"><span id="target-name">Talk</span>
+      <select id="target" aria-label="Talk"></select>
+    </label>
+    <p id="status" role="status">Waiting for the mixer</p>
+  </form>
+  <script src="pi.js"></script>
+</body>
+</html>
