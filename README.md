@@ -115,6 +115,8 @@ What the control room hears when no Channel is in PFL. Rows are Monitor lanes, c
 
 Builds the stereo SHOW source. Three roles, Talk, Background, and Exclusive, each with its own Channel, level, pan, and on-air switch. Attack, release, priority, and background duck live under Timings & depths. While the Show is off, the page says so: the elements remain, the SHOW row is not on the matrix, and nothing is produced.
 
+Take and Release also accept GET, on `/api/show/elements/<id>/take` and `/api/show/elements/<id>/release`. `<id>` is the number printed on the strip: `CH 05` is `5`, not the channel name and not the position on the desk. POST still works. A TriCaster macro sends that URL with the `http_request` shortcut. The Channel must already be an element of the Show.
+
 ![Show Builder off, with the Talk, Background, and Exclusive roles](docs/screenshots/show-builder.png)
 
 ### Macro Editor and Macro Player
@@ -133,11 +135,11 @@ System selects the main audio interface and, when needed, a second playback-only
 
 ## Install
 
-Version 1.0.28 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
+Version 1.0.29 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
 
 ```bash
-tar xzf Velvet_Mix-1.0.28-linux-amd64.tar.gz
-cd Velvet_Mix-1.0.28-linux-amd64
+tar xzf Velvet_Mix-1.0.29-linux-amd64.tar.gz
+cd Velvet_Mix-1.0.29-linux-amd64
 ./install.sh
 ```
 
