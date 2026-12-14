@@ -113,7 +113,7 @@ What the control room hears when no Channel is in PFL. Rows are Monitor lanes, c
 
 ### Show Builder
 
-Builds the stereo SHOW source. Three roles, Talk, Background, and Exclusive, each with its own Channel, level, pan, and on-air switch. Attack, release, priority, and background duck live under Timings & depths. While the Show is off, the page says so: the elements remain, the SHOW row is not on the matrix, and nothing is produced.
+Builds the four-lane SHOW source. Lanes 1–2 are the program: Talk, Background, and Exclusive. Lanes 3–4 are clean: Background and Exclusive, with Background at level until an Exclusive is on air. Each element has its own Channel, level, pan, and on-air switch. Attack, release, priority, and the program-pair duck live under Timings & depths. While the Show is off, the page says so: the elements remain, the SHOW row is not on the matrix, and nothing is produced.
 
 Take and Release also accept GET, on `/api/show/elements/<id>/take` and `/api/show/elements/<id>/release`. `<id>` is the number printed on the strip: `CH 05` is `5`, not the channel name and not the position on the desk. POST still works. A TriCaster macro sends that URL with the `http_request` shortcut. The Channel must already be an element of the Show.
 
@@ -133,17 +133,35 @@ System selects the main audio interface and, when needed, a second playback-only
 
 ![System setup: the US-16x08 interface, the UACDemo monitor, and JACK status](docs/screenshots/setup.png)
 
+## Velvet Mix Control
+
+The launcher is Velvet Mix Control Surfaces. The program is `mix-surface`, separate from the mixer. It speaks MIDI and Mackie to the surfaces plugged into its own computer, and it drives Velvet Mix over HTTP. OSC and Stream Deck use the same process. The page is `http://127.0.0.1:8766/` on that computer. A browser on another machine cannot open it: the setup server listens on the loopback interface.
+
+The mixer address is the host and port in the bar. The default is `127.0.0.1:8765`. Each surface is MIDI or Mackie. Strips from the mixer are assigned onto the selected surface. MIDI Mapping learns a fader, trim, mute, solo, or select from the next message that surface sends. Save and apply writes the layout. Check for updates replaces the `Velvet_Mix_Surface` package when a newer release is published. The mixer keeps running.
+
+![Velvet Mix Control. The X-TOUCH COMPACT is set to MIDI, with strips assigned and Learn open on Comm 1.](docs/screenshots/control-surfaces.png)
+
 ## Install
 
-Version 1.0.29 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
+Version 1.0.33 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
 
 ```bash
-tar xzf Velvet_Mix-1.0.29-linux-amd64.tar.gz
-cd Velvet_Mix-1.0.29-linux-amd64
+tar xzf Velvet_Mix-1.0.33-linux-amd64.tar.gz
+cd Velvet_Mix-1.0.33-linux-amd64
 ./install.sh
 ```
 
-`--linger` starts the mixer at boot, without a graphical login. `--no-autostart` does not start it at login. `--ndi-runtime FILE` replaces the bundled `libndi.so.6`. `./uninstall.sh` removes the program and leaves the session in `~/.config/software-audio-mixer`.
+`--linger` starts the mixer at boot, without a graphical login. `--no-autostart` does not start it at login. `--ndi-runtime FILE` replaces the bundled `libndi.so.6`. `./uninstall.sh` removes the mixer and mix-surface, and leaves the session in `~/.config/software-audio-mixer`.
+
+The same installer installs mix-surface. Its page is `http://127.0.0.1:8766/`. A computer that should run the control surfaces without the mixer uses the other archive:
+
+```bash
+tar xzf Velvet_Mix_Surface-1.0.33-linux-amd64.tar.gz
+cd Velvet_Mix_Surface-1.0.33-linux-amd64
+./install-surface.sh
+```
+
+Set the mixer address in the application bar. `./uninstall-surface.sh` removes only mix-surface. Details are in `docs/CONTROL_SURFACES.md`.
 
 Without a desktop, open the console from another computer at `http://<server-address>:8765/`. Open TCP port 8765. The tray and the launcher icon appear only when a graphical session is present.
 
@@ -166,6 +184,6 @@ MIX_NDI_RUNTIME="/path/to/libndi.so.6" pw-jack ./build/software-audio-mixer
 
 The installed service is `systemctl --user start|stop software-audio-mixer.service`. Its log is `journalctl --user -u software-audio-mixer`.
 
-OSC, MIDI, Mackie, and Stream Deck are not part of the engine. The `mix-surface` process attaches to the same API and translates them. Its page is at `http://127.0.0.1:8766/`.
+OSC, MIDI, Mackie, and Stream Deck are not part of the engine. Velvet Mix Control (`mix-surface`) translates them. The page is described above. Details are in `docs/CONTROL_SURFACES.md`.
 
 Longer design notes: `docs/ARCHITECTURE.md`, `docs/CHANNELS_NDI_ROUTING.md`, `docs/HARDWARE_DEVICE.md`, `docs/UI.md`.
