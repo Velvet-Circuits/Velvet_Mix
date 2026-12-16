@@ -143,11 +143,11 @@ The mixer address is the host and port in the bar. The default is `127.0.0.1:876
 
 ## Install
 
-Version 1.0.35 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
+Version 1.0.36 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
 
 ```bash
-tar xzf Velvet_Mix-1.0.35-linux-amd64.tar.gz
-cd Velvet_Mix-1.0.35-linux-amd64
+tar xzf Velvet_Mix-1.0.36-linux-amd64.tar.gz
+cd Velvet_Mix-1.0.36-linux-amd64
 ./install.sh
 ```
 
@@ -156,12 +156,12 @@ cd Velvet_Mix-1.0.35-linux-amd64
 The same installer installs mix-surface. Its page is `http://127.0.0.1:8766/`. A computer that should run the control surfaces without the mixer uses the other archive:
 
 ```bash
-tar xzf Velvet_Mix_Surface-1.0.35-linux-amd64.tar.gz
-cd Velvet_Mix_Surface-1.0.35-linux-amd64
+tar xzf Velvet_Mix_Surface-1.0.36-linux-amd64.tar.gz
+cd Velvet_Mix_Surface-1.0.36-linux-amd64
 ./install-surface.sh
 ```
 
-Set the mixer address in the application bar. `./uninstall-surface.sh` removes only mix-surface. Details are in `docs/CONTROL_SURFACES.md`.
+Set the mixer address in the application bar. `./uninstall-surface.sh` removes only mix-surface and leaves Velvet Mix installed. Details are in `docs/CONTROL_SURFACES.md`.
 
 Without a desktop, open the console from another computer at `http://<server-address>:8765/`. Open TCP port 8765. The tray and the launcher icon appear only when a graphical session is present.
 
