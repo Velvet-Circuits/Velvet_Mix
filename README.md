@@ -129,7 +129,7 @@ A macro is a list of steps run in order: mute, a fader or Send move with a fade,
 
 ### Setup
 
-System selects the main audio interface and, when needed, a second playback-only interface for headphones or speakers. The same page holds the meter scale (EBU −18 or SMPTE −20, a drawing mark only), the license, session save, the JACK port counts, and the buffer period. Port counts and the period apply on the next restart. NDI In lists discovered sources and connected streams. NDI Settings writes the discovery file, which is read on the next start. Strips creates, renames, resizes, and colours Channels and Buses.
+System selects the main audio interface and, when needed, a second playback-only interface for headphones or speakers. The same page holds the meter scale (EBU −18 or SMPTE −20, a drawing mark only), the license, session save, the JACK port counts, the buffer period, and Remote controls. Port counts apply on the next restart. The period applies live. Remote controls is how many control-surface connections stay open at once: the default is 2 and the maximum is 8. Each extra connection copies faders, buttons, and meters on the control thread, so a busy desk pays for it in CPU and in the chance of a late buffer. NDI In lists discovered sources and connected streams. NDI Settings writes the discovery file, which is read on the next start. Strips creates, renames, resizes, and colours Channels and Buses.
 
 ![System setup: the US-16x08 interface, the UACDemo monitor, and JACK status](docs/screenshots/setup.png)
 
@@ -137,17 +137,17 @@ System selects the main audio interface and, when needed, a second playback-only
 
 The launcher is Velvet Mix Control Surfaces. The program is `mix-surface`, separate from the mixer. It speaks MIDI and Mackie to the surfaces plugged into its own computer, and it drives Velvet Mix over HTTP. OSC and Stream Deck use the same process. The page is `http://127.0.0.1:8766/` on that computer. A browser on another machine cannot open it: the setup server listens on the loopback interface.
 
-The mixer address is the host and port in the bar. The default is `127.0.0.1:8765`. Each surface is MIDI or Mackie. Strips from the mixer are assigned onto the selected surface. MIDI Mapping learns a fader, trim, mute, solo, or select from the next message that surface sends. Save and apply writes the layout. Check for updates replaces the `Velvet_Mix_Surface` package when a newer release is published. The mixer keeps running.
+The mixer address is the host and port in the bar. The default is `127.0.0.1:8765`. Each surface is MIDI or Mackie. Strips from the mixer are assigned onto the selected surface. MIDI Mapping learns a fader, trim, mute, solo, or select from the next message that surface sends. Save and apply writes the layout. Powering a surface on restores each fader and trim from the mixer. A control still at the bottom does not move the channel until it reaches that value. Match mixer order puts the current mixer strips on the slots and leaves the MIDI on each slot. Check for updates replaces the `Velvet_Mix_Surface` package when a newer release is published. The mixer keeps running.
 
 ![Velvet Mix Control. The X-TOUCH COMPACT is set to MIDI, with strips assigned and Learn open on Comm 1.](docs/screenshots/control-surfaces.png)
 
 ## Install
 
-Version 1.0.33 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
+Version 1.0.35 ships as a Debian package for Ubuntu 26.04 (amd64). The installer brings the dependencies: PipeWire, its JACK layer, WirePlumber, and, in the published package, the NDI runtime `libndi.so.6`. Releases are at <https://github.com/Velvet-Circuits/Velvet_Mix/releases>.
 
 ```bash
-tar xzf Velvet_Mix-1.0.33-linux-amd64.tar.gz
-cd Velvet_Mix-1.0.33-linux-amd64
+tar xzf Velvet_Mix-1.0.35-linux-amd64.tar.gz
+cd Velvet_Mix-1.0.35-linux-amd64
 ./install.sh
 ```
 
@@ -156,8 +156,8 @@ cd Velvet_Mix-1.0.33-linux-amd64
 The same installer installs mix-surface. Its page is `http://127.0.0.1:8766/`. A computer that should run the control surfaces without the mixer uses the other archive:
 
 ```bash
-tar xzf Velvet_Mix_Surface-1.0.33-linux-amd64.tar.gz
-cd Velvet_Mix_Surface-1.0.33-linux-amd64
+tar xzf Velvet_Mix_Surface-1.0.35-linux-amd64.tar.gz
+cd Velvet_Mix_Surface-1.0.35-linux-amd64
 ./install-surface.sh
 ```
 
